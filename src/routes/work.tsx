@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, ExternalLink } from "lucide-react";
+import { Nav } from "@/components/Nav";
 import { BEHANCE, behanceProjects, moreProjects } from "@/components/portfolio-data";
 
 export const Route = createFileRoute("/work")({
@@ -15,7 +16,9 @@ export const Route = createFileRoute("/work")({
 function WorkPage() {
   return (
     <main className="min-h-screen overflow-x-clip">
-      <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-md">
+      <Nav />
+      {/* Clears the fixed nav (16px offset + 70px tall), then scrolls away with the page */}
+      <div className="border-b pt-24">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
           <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:text-primary">
             <ArrowLeft aria-hidden className="h-4 w-4" />
@@ -25,7 +28,7 @@ function WorkPage() {
             <a href="#behance-work" className="transition-colors hover:text-primary">Behance</a>
           </nav>
         </div>
-      </header>
+      </div>
 
       <section className="mx-auto max-w-6xl px-6 pb-12 pt-16 md:pt-20">
         <p className="font-semibold text-primary">Selected work</p>
