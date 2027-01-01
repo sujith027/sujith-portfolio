@@ -1,3 +1,4 @@
+import petovaThumbnail from "@/assets/Petova Thumbnail.png";
 import dimensionThumbnail from "@/assets/Dimension Thumbnail.png";
 import keyboardThumbnail from "@/assets/3D Keyboard Thumbnail.png";
 import zentrixThumbnail from "@/assets/Zentrix Thumbnail.png";
@@ -31,6 +32,9 @@ export const tools = [
 ];
 
 export const projects = [
+  { title: "Petova", sub: "Dog Daycare & Training Brand Identity", desc: "A playful, welcoming dog daycare brand with friendly type, expressive illustrations, and a warm, earthy palette.", tags: ["Branding", "Brand Identity", "Illustration"], grad: "bg-grad-lime", device: "laptop", image: petovaThumbnail,
+    href: "https://www.behance.net/gallery/260587715/Petova-Dog-Daycare-Training-Brand-Identity",
+    detail: "A playful, welcoming dog daycare brand with friendly type, expressive illustrations, and a warm, earthy palette." },
   { title: "Dimension", sub: "Immersive VR Experience Landing Page", desc: "An immersive landing page designed to make virtual reality feel bold, futuristic, and engaging.", tags: ["VR", "Landing Page", "3D"], grad: "bg-grad-sky", device: "laptop", image: dimensionThumbnail,
     href: "https://www.behance.net/gallery/255379433/Dimension-Immersive-VR-Experience-Landing-Page",
     detail: "An immersive landing page designed to make virtual reality feel bold, futuristic, and engaging." },

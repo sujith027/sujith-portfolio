@@ -1,17 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, BriefcaseBusiness, Mail } from "lucide-react";
+import { Nav } from "@/components/Nav";
 import { ParticleText } from "@/components/ParticleText";
 import { WaveLoop } from "@/components/WaveLoop";
 import { RunnerGame } from "@/components/RunnerGame";
 import { SlingButton } from "@/components/SlingButton";
-import { ThemeSwitch } from "@/components/unlumen-ui/theme-switch";
 import { AboutStack } from "@/components/AboutStack";
 import { ToolsOrbit } from "@/components/ToolsOrbit";
 import { HeroPill } from "@/components/HeroPill";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { BEHANCE, EMAIL, LINKEDIN, experience, projects, skills } from "@/components/portfolio-data";
-import profileImage from "@/assets/profile image.jpg";
 import resumePdf from "@/assets/Resume.pdf";
 import sujithAvatar from "@/assets/sujith-avatar.webp";
 import emailIllustration from "@/assets/email-illustration.webp";
@@ -43,7 +42,7 @@ function Index() {
   useReveal();
   return (
     <main className="overflow-x-hidden">
-      <Nav />
+      <Nav onHome />
       <Hero />
       <Projects />
       <About />
@@ -53,31 +52,6 @@ function Index() {
       <Contact />
       <Footer />
     </main>
-  );
-}
-
-function Nav() {
-  return (
-    <header className="fixed inset-x-0 top-4 z-40 flex justify-center px-4">
-      <nav className="flex items-center gap-1 rounded-full border bg-card/80 p-1.5 shadow-soft backdrop-blur">
-        <a href="#top" aria-label="Back to top" className="block shrink-0 rounded-full transition-transform duration-500 ease-[cubic-bezier(.34,1.8,.5,1)] hover:scale-110">
-          <span className="block h-14 w-14 overflow-hidden rounded-full ring-2 ring-primary/40 ring-offset-2 ring-offset-card shadow-soft">
-            <img
-              src={profileImage}
-              alt="Sujith S Poojary"
-              width={56}
-              height={56}
-              style={{ objectPosition: "center 100%", transform: "translate(2px, -2px) scale(1.08)" }}
-              className="h-14 w-14 rounded-full object-cover"
-            />
-          </span>
-        </a>
-        {["work", "about", "contact"].map((s) => (
-          <a key={s} href={`#${s}`} className="rounded-full px-4 py-2 text-sm font-semibold capitalize transition-colors hover:bg-muted">{s}</a>
-        ))}
-        <ThemeSwitch className="ml-1" />
-      </nav>
-    </header>
   );
 }
 
@@ -269,10 +243,10 @@ function Projects() {
     <section id="work" className="mx-auto max-w-6xl px-6 py-20 max-md:pt-4">
       <div className="reveal flex items-end justify-between">
         <div><p className="font-semibold text-primary">Selected work</p><h2 className="mt-2 text-4xl font-extrabold md:text-6xl">Projects ✦</h2></div>
-        <p className="hidden text-muted-foreground md:block">03 featured projects</p>
+        <p className="hidden text-muted-foreground md:block">{String(projects.length).padStart(2, "0")} featured projects</p>
       </div>
       <div className="mx-auto mt-12 grid max-w-5xl auto-rows-fr gap-8 md:grid-cols-2">
-        {projects.slice(0, 3).map((p, i) => <ProjectCard key={p.title} p={p} i={i} />)}
+        {projects.map((p, i) => <ProjectCard key={p.title} p={p} i={i} />)}
       </div>
       <div className="mt-10 flex justify-center">
         <Link to="/work" className="inline-flex items-center gap-2 rounded-full border bg-card px-5 py-3 text-sm font-semibold transition-colors hover:bg-accent">
